@@ -14,7 +14,7 @@ class RegistrationController extends Controller
             // Validate the form data
             $request->validate([
                 'username' => 'required|min:3|max:20|string',
-                'email' => 'required|email',
+                'email' => 'required|email|unique:users',
                 'password' => 'required|min:8|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/'
             ]);
 
